@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CyberHub offers computer courses and student discounts for aspiring tech enthusiasts. Join our computer school programs!">
+    <meta name="keywords" content="computer school, tech courses, student discounts, cyber cafe education">
+    <meta name="author" content="CyberHub">
+    <title>CyberHub - Student Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .course-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #3b82f6;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Animation for cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+        
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-laptop-code text-3xl"></i>
+                    <h1 class="text-2xl md:text-3xl font-bold">CyberHub</h1>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition duration-300">Home</a>
+                    <a href="services.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition duration-300">Services</a>
+                    <a href="tech-news.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition duration-300">Tech News</a>
+                    <a href="computer-school.html" class="nav-link px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition duration-300">Computer School</a>
+                </nav>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Home</a>
+                    <a href="services.html" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Services</a>
+                    <a href="tech-news.html" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Tech News</a>
+                    <a href="computer-school.html" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-blue-700">Computer School</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Left Content Section -->
+            <div class="lg:w-2/3">
+                <!-- Welcome Section -->
+                <section class="bg-white rounded-xl shadow-md p-6 mb-8 animate-fade-in">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-graduation-cap text-blue-500 text-3xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">Welcome to CyberHub Computer School</h2>
+                    </div>
+                    <div class="space-y-4 text-gray-700">
+                        <p>At CyberHub Computer School, we are dedicated to empowering the next generation of tech enthusiasts with cutting-edge skills and hands-on experience. Located within our state-of-the-art cyber cafe, our programs blend practical training with real-world applications.</p>
+                        <p>We offer comprehensive courses in coding, cybersecurity, graphic design, and more. We pride ourselves on affordable education, student-focused support, and a community-driven learning environment.</p>
+                        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                            <p class="font-medium text-blue-800">Our mission is to provide accessible, high-quality education tailored to the evolving tech landscape, supported by our experienced instructors and modern facilities. Join us to unlock your potential!</p>
+                        </div>
+                        <p>To register, please obtain a Student ID from an admin.</p>
+                    </div>
+                </section>
+
+                <!-- Courses Section -->
+                <section class="bg-white rounded-xl shadow-md p-6 animate-fade-in delay-100">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-book-open text-blue-500 text-3xl mr-3"></i>
+                        <h2 class="text-2xl font-bold text-gray-800">Computer School Courses</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Coding Bootcamp Card -->
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm card-hover animate-fade-in delay-200">
+                            <div class="p-6">
+                                <div class="course-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Coding Bootcamp</h3>
+                                <p class="text-gray-600 mb-4">Learn Python, JavaScript, and web development in an intensive 8-week program. Ideal for beginners and those looking to advance their coding skills.</p>
+                                <div class="space-y-2 text-sm text-gray-700 mb-4">
+                                    <p class="flex items-center"><i class="fas fa-clock mr-2 text-blue-500"></i> <span class="font-medium">Duration:</span> 8 weeks</p>
+                                    <p class="flex items-center"><i class="fas fa-user-graduate mr-2 text-blue-500"></i> <span class="font-medium">Prerequisites:</span> Basic computer literacy</p>
+                                </div>
+                                <button onclick="window.location.href='https://docs.google.com/forms/d/e/1FAIpQLScnJCHsHtwL7TaP7CVsn464yxNiobuXQIIVuWz5rpl8-JknFw/viewform?usp=header&entry.123456789=Full Name&entry.987654321=Phone Number&entry.111111111=Coding Bootcamp&entry.222222222=2025-08-01'" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                                    <i class="fas fa-pen mr-2"></i> Enroll Now
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Student Discounts Card -->
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm card-hover animate-fade-in delay-200">
+                            <div class="p-6">
+                                <div class="course-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Student Discounts</h3>
+                                <p class="text-gray-600 mb-4">Enjoy 20% off PC usage, printing, and course fees with a valid student ID. Special packages for enrolled students to enhance learning.</p>
+                                <div class="space-y-2 text-sm text-gray-700 mb-4">
+                                    <p class="flex items-center"><i class="fas fa-id-card mr-2 text-blue-500"></i> <span class="font-medium">Eligibility:</span> Valid student ID</p>
+                                    <p class="flex items-center"><i class="fas fa-tag mr-2 text-blue-500"></i> <span class="font-medium">Discount:</span> 20% on all services</p>
+                                </div>
+                                <button onclick="window.location.href='https://docs.google.com/forms/d/e/1FAIpQLScnJCHsHtwL7TaP7CVsn464yxNiobuXQIIVuWz5rpl8-JknFw/viewform?usp=header&entry.123456789=Full Name&entry.987654321=Phone Number&entry.111111111=Student Discounts&entry.222222222=2025-08-01'" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                                    <i class="fas fa-hand-holding-usd mr-2"></i> Apply Now
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Cybersecurity Card -->
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm card-hover animate-fade-in delay-300">
+                            <div class="p-6">
+                                <div class="course-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Cybersecurity Basics</h3>
+                                <p class="text-gray-600 mb-4">Master the essentials of cybersecurity, including ethical hacking, network security, and data protection, over 4 weeks. Practical labs included.</p>
+                                <div class="space-y-2 text-sm text-gray-700 mb-4">
+                                    <p class="flex items-center"><i class="fas fa-clock mr-2 text-blue-500"></i> <span class="font-medium">Duration:</span> 4 weeks</p>
+                                    <p class="flex items-center"><i class="fas fa-user-graduate mr-2 text-blue-500"></i> <span class="font-medium">Prerequisites:</span> Basic IT knowledge</p>
+                                </div>
+                                <button onclick="window.location.href='https://docs.google.com/forms/d/e/1FAIpQLScnJCHsHtwL7TaP7CVsn464yxNiobuXQIIVuWz5rpl8-JknFw/viewform?usp=header&entry.123456789=Full Name&entry.987654321=Phone Number&entry.111111111=Cybersecurity Basics&entry.222222222=2025-08-01'" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                                    <i class="fas fa-pen mr-2"></i> Enroll Now
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Graphic Design Card -->
+                        <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm card-hover animate-fade-in delay-300">
+                            <div class="p-6">
+                                <div class="course-icon">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Graphic Design Fundamentals</h3>
+                                <p class="text-gray-600 mb-4">Explore Adobe Photoshop and Illustrator in a 6-week course. Perfect for beginners interested in digital art and design.</p>
+                                <div class="space-y-2 text-sm text-gray-700 mb-4">
+                                    <p class="flex items-center"><i class="fas fa-clock mr-2 text-blue-500"></i> <span class="font-medium">Duration:</span> 6 weeks</p>
+                                    <p class="flex items-center"><i class="fas fa-user-graduate mr-2 text-blue-500"></i> <span class="font-medium">Prerequisites:</span> None</p>
+                                </div>
+                                <button onclick="window.location.href='https://docs.google.com/forms/d/e/1FAIpQLScnJCHsHtwL7TaP7CVsn464yxNiobuXQIIVuWz5rpl8-JknFw/viewform?usp=header&entry.123456789=Full Name&entry.987654321=Phone Number&entry.111111111=Graphic Design Fundamentals&entry.222222222=2025-08-01'" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300 flex items-center justify-center">
+                                    <i class="fas fa-pen mr-2"></i> Enroll Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Right Sidebar - Login/Register -->
+            <div class="lg:w-1/3">
+                <!-- Login Section -->
+                <section id="login-section" class="bg-white rounded-xl shadow-md p-6 mb-6 animate-fade-in delay-100">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-sign-in-alt text-blue-500 text-2xl mr-3"></i>
+                        <h2 class="text-xl font-bold text-gray-800">Student Portal - Login</h2>
+                    </div>
+                    <p class="text-gray-600 mb-6">Access course materials, track your progress, and manage your enrollment.</p>
+                    
+                    <form id="login-form" class="space-y-4">
+                        <div>
+                            <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                                <input type="email" id="login-email" placeholder="your@email.com" required class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input type="password" id="login-password" placeholder="••••••••" required class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                                <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                            </div>
+                            <div class="text-sm">
+                                <a href="reset-password.html" class="font-medium text-blue-600 hover:text-blue-500">Forgot password?</a>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" onclick="return validateLogin()" class="w-full flex justify-center items-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300">
+                            <i class="fas fa-sign-in-alt mr-2"></i> Login
+                        </button>
+                    </form>
+                    
+                    <div class="mt-4 text-center">
+                        <p class="text-sm text-gray-600">Not registered yet? 
+                            <a href="#" onclick="return showRegistration()" class="font-medium text-blue-600 hover:text-blue-500 cursor-pointer">Create an account</a>
+                        </p>
+                    </div>
+                </section>
+                
+                <!-- Registration Section (Hidden by default) -->
+                <section id="registration-section" class="bg-white rounded-xl shadow-md p-6 hidden animate-fade-in delay-100">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-user-plus text-blue-500 text-2xl mr-3"></i>
+                        <h2 class="text-xl font-bold text-gray-800">Student Portal - Register</h2>
+                    </div>
+                    <p class="text-gray-600 mb-6">Create an account to access our courses and resources. A valid Student ID issued by an admin is required.</p>
+                    
+                    <form id="register-form" class="space-y-4">
+                        <div>
+                            <label for="reg-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                                <input type="email" id="reg-email" placeholder="your@email.com" required class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="reg-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input type="password" id="reg-password" placeholder="••••••••" required class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="reg-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <input type="password" id="reg-confirm-password" placeholder="••••••••" required class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="reg-fullname" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                                <input type="text" id="reg-fullname" placeholder="John Doe" required class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="reg-phone" class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-phone text-gray-400"></i>
+                                </div>
+                                <input type="tel" id="reg-phone" placeholder="+254712345678" required class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="reg-student-id" class="block text-sm font-medium text-gray-700 mb-1">Student ID</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-id-card text-gray-400"></i>
+                                </div>
+                                <input type="text" id="reg-student-id" placeholder="Enter your Student ID" required class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="reg-admin" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+                            <label for="reg-admin" class="ml-2 block text-sm text-gray-700">Register as Admin</label>
+                        </div>
+                        
+                        <div id="reg-admin-code-container" class="hidden">
+                            <label for="reg-admin-code" class="block text-sm font-medium text-gray-700 mb-1">Admin Code</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fas fa-key text-gray-400"></i>
+                                </div>
+                                <input type="text" id="reg-admin-code" placeholder="Enter admin code" class="form-input pl-10 w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" onclick="return validateRegistration()" class="w-full flex justify-center items-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300">
+                            <i class="fas fa-user-plus mr-2"></i> Register
+                        </button>
+                    </form>
+                    
+                    <div class="mt-4 text-center">
+                        <p class="text-sm text-gray-600">Already have an account? 
+                            <a href="#" onclick="hideRegistration()" class="font-medium text-blue-600 hover:text-blue-500 cursor-pointer">Login here</a>
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-laptop-code text-2xl"></i>
+                        <h2 class="text-xl font-bold">CyberHub</h2>
+                    </div>
+                    <p class="mt-2 text-gray-400">Empowering the next generation of tech enthusiasts.</p>
+                </div>
+                
+                <div class="flex flex-col space-y-2">
+                    <div class="flex items-center space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-2 text-gray-400 text-sm">
+                        <p><i class="fas fa-envelope mr-2"></i> info@cyberhub.com</p>
+                        <p><i class="fas fa-phone mr-2"></i> (123) 456-7890</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400 text-sm">
+                <p>© 2025 CyberHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Admin checkbox toggle
+        document.getElementById('reg-admin').addEventListener('change', function() {
+            const adminCodeContainer = document.getElementById('reg-admin-code-container');
+            if (this.checked) {
+                adminCodeContainer.classList.remove('hidden');
+            } else {
+                adminCodeContainer.classList.add('hidden');
+            }
+        });
+
+        // Show registration form
+        function showRegistration() {
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('registration-section').classList.remove('hidden');
+            return false;
+        }
+
+        // Hide registration form
+        function hideRegistration() {
+            document.getElementById('registration-section').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+            return false;
+        }
+
+        // Login validation (unchanged from original)
+        function validateLogin() {
+            const email = document.querySelector('#login-email').value;
+            const password = document.querySelector('#login-password').value;
+
+            fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ email, password, loginType: 'student' })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    if (data.role === 'student') {
+                        window.location.href = data.redirect || '/dashboard.html';
+                    } else {
+                        alert('Admin credentials detected. Please use the admin login page: http://localhost:3000/admin-login');
+                        document.querySelector('#login-email').value = '';
+                        document.querySelector('#login-password').value = '';
+                    }
+                } else {
+                    alert(data.error || 'Login failed');
+                }
+            })
+            .catch(error => alert('An error occurred: ' + error.message));
+            return false;
+        }
+
+        // Registration validation (unchanged from original)
+        function validateRegistration() {
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            const fullName = document.getElementById('reg-fullname').value;
+            const phone = document.getElementById('reg-phone').value;
+            const studentId = document.getElementById('reg-student-id').value;
+            const isAdmin = document.getElementById('reg-admin').checked;
+            const adminCode = document.getElementById('reg-admin-code').value;
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return false;
+            }
+            if (!studentId) {
+                alert('Student ID is required.');
+                return false;
+            }
+            if (isAdmin && adminCode !== 'ADMIN2025') {
+                alert('Invalid admin code.');
+                return false;
+            }
+
+            fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, fullName, phone, studentId, isAdmin })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    hideRegistration();
+                    document.querySelector('#login-email').value = '';
+                    document.querySelector('#login-password').value = '';
+                } else {
+                    alert(data.error);
+                }
+            })
+            .catch(error => alert('An error occurred: ' + error));
+            return false;
+        }
+    </script>
+</body>
+</html>
